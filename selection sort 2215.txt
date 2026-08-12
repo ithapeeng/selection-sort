@@ -1,0 +1,44 @@
+n = int(input("Enter number of employees: "))
+
+salary = []
+
+# Take salaries from user
+for i in range(n):
+    s = int(input("Enter salary: "))
+    salary.append(s)
+
+# Selection Sort in descending order
+for i in range(n):
+    max_index = i
+
+    for j in range(i + 1, n):
+        if salary[j] > salary[max_index]:
+            max_index = j
+
+    # Swap
+    salary[i], salary[max_index] = salary[max_index], salary[i]
+
+# Print top 5 salaries
+print("Top 5 Salaries:")
+
+for i in range(min(5, n)):
+    print(salary[i])
+
+
+
+output:
+Enter number of employees: 8
+Enter salary: 30000 
+Enter salary: 60000
+Enter salary: 6934
+Enter salary: 450
+Enter salary: 564
+Enter salary: 5385
+Enter salary: 5555
+Enter salary: 34576
+Top 5 Salaries:
+60000
+34576
+30000
+6934
+5555
